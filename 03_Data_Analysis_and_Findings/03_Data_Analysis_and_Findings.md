@@ -112,4 +112,4 @@
 2. **Mandate structured cancellation reason codes:** Without reason codes, the business cannot tell whether top-SKU reversals (`23843`, `23166`) stemmed from stock shortages, pricing/quantity entry errors, or customer cancellations.
 3. **Separate metric definitions in reporting:** Keep adjustment lines (`POST`, `M`, `BANK CHARGES`, etc.) explicitly separated from merchandise revenue, and distinguish order-count cancellation rate (14.8%) from revenue-value cancellation share (~4.5% of gross merchandise value).
 
-**Next Deliverable:** `03_as_is_and_to_be_gap_analysis.md` (As-Is Process, To-Be Process, and Gap Analysis).
+**Next Deliverable:** `04_as_is_and_to_be_gap_analysis.md` (As-Is Process, To-Be Process, and Gap Analysis).
