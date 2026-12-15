@@ -1,0 +1,55 @@
+--- Q1: Headline ---
+ cancelled_orders  all_orders  cancellation_rate_pct  cancelled_revenue  valid_revenue
+             3836       25900                   14.8          478724.18    10272118.87
+
+--- Q2: Monthly ---
+ year  month  cancelled_orders  all_orders  cancelled_revenue  cancellation_rate_pct
+ 2010     12               326        2025           17607.86                   16.1
+ 2011      1               260        1476           91526.30                   17.6
+ 2011      2               219        1393            8375.87                   15.7
+ 2011      3               318        1983           10675.30                   16.0
+ 2011      4               240        1744           33316.91                   13.8
+ 2011      5               314        2162            8948.23                   14.5
+ 2011      6               329        2012           13760.84                   16.4
+ 2011      7               270        1927           11409.21                   14.0
+ 2011      8               278        1737           22929.52                   16.0
+ 2011      9               333        2327           17044.68                   14.3
+ 2011     10               362        2637           43992.16                   13.7
+ 2011     11               441        3462           25010.54                   12.7
+ 2011     12               146        1015          174126.76                   14.4
+
+--- Q3: Customer Type ---
+     customer_type  cancelled_orders  all_orders  cancellation_rate_pct
+             Guest               182        3710                    4.9
+One-order customer                30        1313                    2.3
+         Returning              3624       20877                   17.4
+
+--- Q4: Top 10 Countries ---
+       Country  cancelled_orders  all_orders  cancellation_rate_pct
+United Kingdom              3372       23494                   14.4
+       Germany               146         603                   24.2
+          EIRE                72         360                   20.0
+        France                69         461                   15.0
+       Belgium                21         119                   17.6
+   Switzerland                20          74                   27.0
+         Italy                17          55                   30.9
+         Spain                15         105                   14.3
+      Portugal                13          71                   18.3
+     Australia                12          69                   17.4
+
+--- Q5: Top 10 Products ---
+StockCode                         Description  cancelled_units  cancelled_revenue
+    23843         PAPER CRAFT , LITTLE BIRDIE            80995          168469.60
+    23166      MEDIUM CERAMIC TOP STORAGE JAR            74494           77479.64
+    84347 ROTATING SILVER ANGELS T-LIGHT HLDR             9376             321.60
+    21108  FAIRY CAKE FLANNEL ASSORTED COLOUR             3150            6591.42
+    20971    PINK BLUE FELT CRAFT TRINKET BOX             2617            2778.77
+   85123A  WHITE HANGING HEART T-LIGHT HOLDER             2578            6624.30
+    21175         GIN + TONIC DIET METAL SIGN             2030            3775.33
+    22920                   HERB MARKER BASIL             1527             841.05
+    22273                FELTCRAFT DOLL MOLLY             1447            3512.65
+   47566B              TEA TIME PARTY BUNTING             1424            3692.95
+
+--- Q6: Top 10 Customer Concentration ---
+ top10_cancelled_revenue  all_identified_cancelled_revenue  top10_share_pct
+               318589.22                         474403.33             67.2
