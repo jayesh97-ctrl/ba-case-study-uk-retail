@@ -1,0 +1,4 @@
+﻿online-retail-dataset.csv
+*.xlsx
+__pycache__/
+*.pyc
