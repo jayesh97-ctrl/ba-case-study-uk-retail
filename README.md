@@ -1,6 +1,6 @@
 # Understanding and Reducing Order Cancellations: UK Online Retail Case Study
 
-An end-to-end Business Analysis portfolio case study analyzing order cancellations across the public [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail) (December 2010 – 9 December 2011) and designing process, data-capture, governance, and reporting improvements.
+An end-to-end Business Analysis portfolio case study analysing order cancellations across the public [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail) (December 2010 – 9 December 2011) and designing process, data-capture, governance, and reporting improvements.
 
 > **Portfolio Note:** Stakeholder roles, interview notes, and target KPIs are simulated for Business Analysis practice using the UCI Online Retail dataset.
 
