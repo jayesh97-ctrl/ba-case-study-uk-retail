@@ -21,7 +21,7 @@ Two structural data gaps prevent the business from taking targeted corrective ac
 ---
 
 ## 3. Baseline Evidence Summary
-The table below consolidates existing metrics from the companion reporting pipeline alongside queries defined in `evidence_queries.sql`:
+The table below consolidates existing metrics from the companion reporting pipeline alongside queries defined in `Scripts/generate_evidence.py`:
 
 | Metric / Dimension | Baseline Value | Data Source |
 |---|---|---|
@@ -31,12 +31,12 @@ The table below consolidates existing metrics from the companion reporting pipel
 | **Overall Order Cancellation Rate** | 14.8% | Power BI Overview (`Q1`) |
 | **Guest Orders (No Customer ID)** | 14.3% of orders (14.8% of revenue) | Power BI Customers |
 | **Returning-Customer Revenue** | £8,302,520.65 | Power BI Customers |
-| **Total Cancelled Revenue (Excl. Adjustments)** | £478,724.18 | `evidence_queries.sql` (`Q1`) |
-| **Monthly Cancellation Peak / Seasonality** | Highest volume in Nov 2011 (441 orders, 12.7%); highest rate in Jan 2011 (17.6%); highest cancelled revenue in Dec 2011 (£174,126.76, partial month) | `evidence_queries.sql` (`Q2`) |
-| **Cancellation Rate by Customer Type** | Returning: 17.4% (3,624 / 20,877); Guest: 4.9% (182 / 3,710); One-order customer: 2.3% (30 / 1,313) | `evidence_queries.sql` (`Q3`) |
-| **Top Regions & Countries by Cancellations** | United Kingdom (3,372; 14.4%), Germany (146; 24.2%), EIRE (72; 20.0%), France (69; 15.0%) | `evidence_queries.sql` (`Q4`) |
-| **Top 10 Cancelled Products (Units & Value)** | `23843` (80,995 units / £168,469.60) and `23166` (74,494 units / £77,479.64) lead by a wide margin | `evidence_queries.sql` (`Q5`) |
-| **Top 10 Cancelling Customers Share** | 67.2% (£318,589.22 of £474,403.33 identified cancelled merchandise revenue) | `evidence_queries.sql` (`Q6`) |
+| **Total Cancelled Revenue (Excl. Adjustments)** | £478,724.18 | `Scripts/generate_evidence.py` (`Q1`) |
+| **Monthly Cancellation Peak / Seasonality** | Highest volume in Nov 2011 (441 orders, 12.7%); highest rate in Jan 2011 (17.6%); highest cancelled revenue in Dec 2011 (£174,126.76, partial month) | `Scripts/generate_evidence.py` (`Q2`) |
+| **Cancellation Rate by Customer Type** | Returning: 17.4% (3,624 / 20,877); Guest: 4.9% (182 / 3,710); One-order customer: 2.3% (30 / 1,313) | `Scripts/generate_evidence.py` (`Q3`) |
+| **Top Regions & Countries by Cancellations** | United Kingdom (3,372; 14.4%), Germany (146; 24.2%), EIRE (72; 20.0%), France (69; 15.0%) | `Scripts/generate_evidence.py` (`Q4`) |
+| **Top 10 Cancelled Products (Units & Value)** | `23843` (80,995 units / £168,469.60) and `23166` (74,494 units / £77,479.64) lead by a wide margin | `Scripts/generate_evidence.py` (`Q5`) |
+| **Top 10 Cancelling Customers Share** | 67.2% (£318,589.22 of £474,403.33 identified cancelled merchandise revenue) | `Scripts/generate_evidence.py` (`Q6`) |
 
 ---
 
@@ -45,18 +45,18 @@ The targets below are proposed baselines to be validated with business and finan
 
 | Business Objective | KPI / Metric | Current Baseline | Proposed Target |
 |---|---|---|---|
-| **Reduce overall order cancellations** | Order Cancellation Rate (`Cancelled Orders / All Orders`) | 14.8% | ≤ 10.0% within 12 months |
+| **Reduce overall order cancellations** | Order Cancellation Rate (`Cancelled Orders / All Orders`) | 14.8% | â‰¤ 10.0% within 12 months |
 | **Recover preventable lost revenue** | Cancelled Revenue (excluding postage/fee adjustments) | *[Q1 baseline]* | Reduce by 25% |
-| **Diagnose root causes of cancellations** | Reason-Code Capture Rate (`Cancellations with Valid Reason / Total Cancellations`) | 0% (not captured) | ≥ 95% |
+| **Diagnose root causes of cancellations** | Reason-Code Capture Rate (`Cancellations with Valid Reason / Total Cancellations`) | 0% (not captured) | â‰¥ 95% |
 | **Protect repeat wholesale/retail accounts** | Returning-Customer Cancellation Rate | *[Q3 baseline]* | At or below overall cancellation rate |
-| **Improve customer-level traceability** | Guest Order Share (`Orders without Customer ID / All Orders`) | 14.3% | ≤ 10.0% |
+| **Improve customer-level traceability** | Guest Order Share (`Orders without Customer ID / All Orders`) | 14.3% | â‰¤ 10.0% |
 
 ---
 
 ## 5. Scope Boundaries
 
 ### In Scope
-* Historical cancellation analysis across time, product, geography, and customer segments (`Q1`–`Q6`).
+* Historical cancellation analysis across time, product, geography, and customer segments (`Q1`â€“`Q6`).
 * Stakeholder mapping and illustrative elicitation notes.
 * As-Is and To-Be order cancellation and reporting process maps.
 * Gap analysis, Business Requirements Document (BRD), MoSCoW-prioritised user stories, acceptance criteria, and Requirements Traceability Matrix (RTM).
@@ -100,7 +100,7 @@ The targets below are proposed baselines to be validated with business and finan
   * *Focus:* Wants to know where in the fulfilment lifecycle cancellations happen and whether a small subset of SKUs drives most reversals.
   * *Constraint:* Zero budget for new warehouse or ERP software this year; any pre-dispatch check must use existing order queues.
 * **Customer Service Manager:**
-  * *Focus:* Currently, agents process `"C"` credit notes without recording why the customer cancelled. Needs a concise, standardised dropdown (5–7 options) at cancellation entry.
+  * *Focus:* Currently, agents process `"C"` credit notes without recording why the customer cancelled. Needs a concise, standardised dropdown (5â€“7 options) at cancellation entry.
   * *Constraint:* Agents handle high call volumes and cannot complete multi-field free-text forms.
 * **Finance Manager:**
   * *Focus:* Needs strict alignment on how `"C"` invoices, guest orders, and adjustment lines are treated so executive dashboards reconcile with month-end ledgers.
@@ -112,9 +112,9 @@ The targets below are proposed baselines to be validated with business and finan
 ---
 
 ## 9. Analytical Questions Driving Next Steps
-1. **Seasonality (`Q2`):** Do cancellation rates spike during peak Q4 trading (October–November) or remain steady year-round?
+1. **Seasonality (`Q2`):** Do cancellation rates spike during peak Q4 trading (Octoberâ€“November) or remain steady year-round?
 2. **Customer Segments (`Q3`):** Do returning customers cancel at a lower or higher rate than guest and one-order buyers?
-3. **Product & Geographic Concentration (`Q4`–`Q6`):** Are cancellations concentrated in specific SKUs, countries, or top accounts?
+3. **Product & Geographic Concentration (`Q4`â€“`Q6`):** Are cancellations concentrated in specific SKUs, countries, or top accounts?
 
 ---
 

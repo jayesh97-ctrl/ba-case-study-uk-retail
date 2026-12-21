@@ -1,18 +1,18 @@
 # Data Analysis and Findings
 
-> **Simulated Engagement & Data Note:** Derived from `online-retail-dataset.csv` (UCI Online Retail dataset, December 2010 to 9 December 2011; 541,909 rows). Business rules align with `evidence_queries.sql`: cancellations are identified by `InvoiceNo` starting with `"C"`, and non-merchandise adjustment codes (`POST`, `D`, `M`, `BANK CHARGES`, `C2`, `DOT`, `CRUK`, `AMAZONFEE`, `B`, `PADS`, `S`) are excluded from merchandise revenue and product cancellation totals.
+> **Simulated Engagement & Data Note:** Derived from `online-retail-dataset.csv` (UCI Online Retail dataset, December 2010 to 9 December 2011; 541,909 rows). Business rules align with `Scripts/generate_evidence.py`: cancellations are identified by `InvoiceNo` starting with `"C"`, and non-merchandise adjustment codes (`POST`, `D`, `M`, `BANK CHARGES`, `C2`, `DOT`, `CRUK`, `AMAZONFEE`, `B`, `PADS`, `S`) are excluded from merchandise revenue and product cancellation totals.
 
 ---
 
 ## 1. Executive Analytical Summary
 * **14.8% of all orders are cancelled** (3,836 of 25,900 invoices), representing **£478,724.18** in reversed merchandise value alongside **£10,272,118.87** in valid-sale revenue.
-* **Returning customers account for 94.5% of cancelled orders** (3,624 of 3,836) and experience a **17.4%** cancellation rate—significantly higher than guest orders (**4.9%**) and one-order customers (**2.3%**).
+* **Returning customers account for 94.5% of cancelled orders** (3,624 of 3,836) and experience a **17.4%** cancellation rateâ€”significantly higher than guest orders (**4.9%**) and one-order customers (**2.3%**).
 * **Cancellation volume is heavily concentrated:** Just **two products** account for **155,489** cancelled units and **£245,949.24** in cancelled merchandise value, while the **top 10 cancelling customers** drive **67.2%** (£318,589.22) of all identified cancelled revenue.
 * **Key diagnostic gap:** Because the dataset lacks cancellation reason codes and order-stage timestamps, the business can quantify *where* cancellations concentrate (segments, SKUs, accounts, countries) but must introduce structured reason capture to isolate preventable root causes.
 
 ---
 
-## 2. Q1 — Headline Cancellation Baseline
+## 2. Q1 â€” Headline Cancellation Baseline
 
 | Cancelled Orders | All Orders | Cancellation Rate (%) | Cancelled Revenue (Excl. Adjustments) | Valid-Sale Revenue |
 |---:|---:|---:|---:|---:|
@@ -22,7 +22,7 @@
 
 ---
 
-## 3. Q2 — Monthly Cancellation Trend & Seasonality
+## 3. Q2 â€” Monthly Cancellation Trend & Seasonality
 
 | Year | Month | Cancelled Orders | All Orders | Cancelled Revenue (£) | Cancellation Rate (%) |
 |---:|---:|---:|---:|---:|---:|
@@ -47,7 +47,7 @@
 
 ---
 
-## 4. Q3 — Cancellations by Customer Type
+## 4. Q3 â€” Cancellations by Customer Type
 
 | Customer Type | Cancelled Orders | All Orders | Cancellation Rate (%) |
 |---|---:|---:|---:|
@@ -55,11 +55,11 @@
 | Guest | 182 | 3,710 | 4.9% |
 | One-order customer | 30 | 1,313 | 2.3% |
 
-* **Business Interpretation:** Returning accounts place 80.6% of all orders and generate **94.5% of all cancelled orders** (3,624 of 3,836), cancelling at a **17.4%** rate. In a wholesale-leaning giftware model, repeat buyers frequently amend, split, or re-book bulk orders—making account-level visibility and friction-free pre-dispatch confirmation essential so commercial relationships are not harmed.
+* **Business Interpretation:** Returning accounts place 80.6% of all orders and generate **94.5% of all cancelled orders** (3,624 of 3,836), cancelling at a **17.4%** rate. In a wholesale-leaning giftware model, repeat buyers frequently amend, split, or re-book bulk ordersâ€”making account-level visibility and friction-free pre-dispatch confirmation essential so commercial relationships are not harmed.
 
 ---
 
-## 5. Q4 — Top 10 Countries by Cancelled Orders
+## 5. Q4 â€” Top 10 Countries by Cancelled Orders
 
 | Country | Cancelled Orders | All Orders | Cancellation Rate (%) |
 |---|---:|---:|---:|
@@ -74,11 +74,11 @@
 | Portugal | 13 | 71 | 18.3% |
 | Australia | 12 | 69 | 17.4% |
 
-* **Business Interpretation:** The **United Kingdom** drives **87.9%** of cancelled order volume (3,372 orders) due to its dominant share of total business, while major European export markets—notably **Germany (24.2%)** and **EIRE (20.0%)**—experience noticeably higher cancellation rates that warrant reviewing cross-border lead times, shipping terms, and invoicing accuracy.
+* **Business Interpretation:** The **United Kingdom** drives **87.9%** of cancelled order volume (3,372 orders) due to its dominant share of total business, while major European export marketsâ€”notably **Germany (24.2%)** and **EIRE (20.0%)**â€”experience noticeably higher cancellation rates that warrant reviewing cross-border lead times, shipping terms, and invoicing accuracy.
 
 ---
 
-## 6. Q5 — Top 10 Products by Cancelled Units
+## 6. Q5 â€” Top 10 Products by Cancelled Units
 
 | StockCode | Description | Cancelled Units | Cancelled Revenue (£) |
 |---|---|---:|---:|
@@ -93,22 +93,22 @@
 | 22273 | FELTCRAFT DOLL MOLLY | 1,447 | £3,512.65 |
 | 47566B | TEA TIME PARTY BUNTING | 1,424 | £3,692.95 |
 
-* **Business Interpretation:** Operations' hypothesis is strongly supported—cancellations are heavily skewed toward a tiny number of SKUs. Two items (`23843` and `23166`) represent **£245,949.24** in cancelled merchandise value (**51.4%** of all cancelled merchandise revenue), indicating large bulk order reversals or order-entry/fulfilment anomalies on specific lines.
+* **Business Interpretation:** Operations' hypothesis is strongly supportedâ€”cancellations are heavily skewed toward a tiny number of SKUs. Two items (`23843` and `23166`) represent **£245,949.24** in cancelled merchandise value (**51.4%** of all cancelled merchandise revenue), indicating large bulk order reversals or order-entry/fulfilment anomalies on specific lines.
 
 ---
 
-## 7. Q6 — Customer Concentration of Cancelled Revenue
+## 7. Q6 â€” Customer Concentration of Cancelled Revenue
 
 | Top 10 Cancelled Revenue (£) | All Identified Cancelled Revenue (£) | Top 10 Share (%) |
 |---:|---:|---:|
 | £318,589.22 | £474,403.33 | 67.2% |
 
-* **Business Interpretation:** Among identified customers (`CustomerID IS NOT NULL`), **67.2%** of cancelled revenue sits with just **10 accounts** (and £474,403.33 out of £478,724.18—or **99.1%**—of cancelled merchandise revenue belongs to identified customers rather than guest orders). Account-level outreach and pre-dispatch confirmation on top wholesale accounts can address the majority of financial exposure without slowing down routine orders.
+* **Business Interpretation:** Among identified customers (`CustomerID IS NOT NULL`), **67.2%** of cancelled revenue sits with just **10 accounts** (and £474,403.33 out of £478,724.18â€”or **99.1%**â€”of cancelled merchandise revenue belongs to identified customers rather than guest orders). Account-level outreach and pre-dispatch confirmation on top wholesale accounts can address the majority of financial exposure without slowing down routine orders.
 
 ---
 
 ## 8. Key Analytical Takeaways for Solution Design
-1. **Focus first on returning wholesale accounts and bulk orders:** Because 94.5% of cancelled orders and 99.1% of cancelled merchandise revenue come from identified returning customers—with 67.2% concentrated in the top 10 accounts—pre-dispatch confirmation on high-value/high-quantity orders will yield far higher ROI than adding friction to small guest orders.
+1. **Focus first on returning wholesale accounts and bulk orders:** Because 94.5% of cancelled orders and 99.1% of cancelled merchandise revenue come from identified returning customersâ€”with 67.2% concentrated in the top 10 accountsâ€”pre-dispatch confirmation on high-value/high-quantity orders will yield far higher ROI than adding friction to small guest orders.
 2. **Mandate structured cancellation reason codes:** Without reason codes, the business cannot tell whether top-SKU reversals (`23843`, `23166`) stemmed from stock shortages, pricing/quantity entry errors, or customer cancellations.
 3. **Separate metric definitions in reporting:** Keep adjustment lines (`POST`, `M`, `BANK CHARGES`, etc.) explicitly separated from merchandise revenue, and distinguish order-count cancellation rate (14.8%) from revenue-value cancellation share (~4.5% of gross merchandise value).
 

@@ -23,7 +23,7 @@ def main() -> None:
     df = pd.read_csv(csv_path)
     df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
 
-    # Business-rule flags aligned with evidence_queries.sql
+    # Business-rule flags aligned with Scripts/generate_evidence.py
     df["is_cancelled"] = df["InvoiceNo"].astype(str).str.startswith("C").astype(int)
     df["line_revenue"] = df["Quantity"] * df["UnitPrice"]
 
