@@ -1,6 +1,6 @@
 # Understanding and Reducing Order Cancellations: UK Online Retail Case Study
 
-An end-to-end Business Analysis portfolio case study analyzing order cancellations across the public UCI Online Retail dataset (December 2010 – 9 December 2011) and designing process, data-capture, governance, and reporting improvements.
+An end-to-end Business Analysis portfolio case study analyzing order cancellations across the public [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail) (December 2010 – 9 December 2011) and designing process, data-capture, governance, and reporting improvements.
 
 > **Portfolio Note:** Stakeholder roles, interview notes, and target KPIs are simulated for Business Analysis practice using the UCI Online Retail dataset.
 
@@ -12,7 +12,7 @@ An end-to-end Business Analysis portfolio case study analyzing order cancellatio
 * **Seasonality & Peaks (`Q2`):** Highest monthly cancelled order volume in **November 2011** (**441** / **3,462**, **12.7%** rate), highest monthly cancellation rate in **January 2011** (**17.6%**), and largest single-month cancelled merchandise value in **December 2011** (**£174,126.76**, partial month through 9 December).
 * **Customer Segment Behaviour (`Q3`):** **Returning** customers account for **3,624** of the **3,836** cancelled orders (**17.4%** cancellation rate across **20,877** orders), compared to **4.9%** for **Guest** orders (**182** / **3,710**) and **2.3%** for **One-order** customers (**30** / **1,313**).
 * **Geographic Concentration (`Q4`):** **United Kingdom** leads in cancelled order count (**3,372** / **23,494**, **14.4%**), while export markets such as **Germany** (**146** / **603**, **24.2%**) and **EIRE** (**72** / **360**, **20.0%**) show elevated cancellation rates.
-* **Product Concentration (`Q5`):** Two SKUs—`23843` (**80,995** units / **£168,469.60**) and `23166` (**74,494** units / **£77,479.64**)—drive the vast majority of cancelled units and reversed merchandise value.
+* **Product Concentration (`Q5`):** Two SKUs—`23843` (**80,995** units / **£168,469.60**) and `23166` (**74,494** units / **£77,479.64**)—account for the bulk of cancelled units and **roughly half (51.4%)** of reversed merchandise value (**£245,949.24** of **£478,724.18**).
 * **Account Concentration (`Q6`):** The top 10 identified customers account for **67.2%** (**£318,589.22** of **£474,403.33**) of identified cancelled merchandise revenue.
 
 ---
@@ -37,5 +37,6 @@ Supporting scripts and outputs are stored in `Scripts/` and `Evidence/`.
 
 1. Place `online-retail-dataset.csv` in the project root (ignored by Git via `.gitignore`).
 2. Run the evidence script:
-   ```bash
+   ```bash 
    python Scripts/generate_evidence.py
+   ```
